@@ -1,6 +1,7 @@
 """Entry program for the 'Pitch a Game in One Line' make.fun competition."""
 
 import os
+import sys
 import tempfile
 
 PITCH = (
@@ -18,6 +19,8 @@ def _write_entry(path: str, content: str) -> None:
 
 
 def main() -> int:
+    if not 1 <= len(PITCH) <= 140:
+        raise SystemExit("pitch must be 1-140 characters")
     payload = PITCH + "\n"
     candidates = [
         "/output/entry.txt",
@@ -33,6 +36,11 @@ def main() -> int:
                 else target
             )
             _write_entry(path, payload)
+            if path != "/output/entry.txt":
+                print(
+                    f"warning: /output unavailable, writing to {path}",
+                    file=sys.stderr,
+                )
             print(f"Wrote {len(PITCH)} characters to {path}")
             return 0
         except OSError:
